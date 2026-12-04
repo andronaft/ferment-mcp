@@ -21,6 +21,11 @@ from .links import AppLinks, WEBSITE_URL, app_links
 MAX_VOLUME = 1e5  # litres or gallons: far above any home or craft batch, low enough that no call can strain anything
 MAX_MASS = 1e6  # in the chosen unit
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+
+def _ro(title: str) -> ToolAnnotations:
+    """READ_ONLY with the tool's title: directories (Claude's) read annotations.title."""
+    return READ_ONLY.model_copy(update={"title": title})
 GravityUnit = Literal["sg", "brix", "plato"]
 SugarKind = Literal["honey", "table", "corn"]
 VolumeUnit = Literal["L", "gal"]
@@ -94,7 +99,7 @@ class AbvResult(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="ABV from original and final gravity (mead, cider, wine, beer)", annotations=READ_ONLY)
+@server.tool(title="ABV from original and final gravity (mead, cider, wine, beer)", annotations=_ro("ABV from original and final gravity (mead, cider, wine, beer)"))
 def calculate_abv_from_gravity(
     original_gravity: float = Field(ge=-10, le=1200, allow_inf_nan=False,
                                     description="OG before the yeast: 1.100 (SG), 1100, or degrees Brix/Plato"),
@@ -159,7 +164,7 @@ class GravityReading(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Convert SG, Brix and Plato, with hydrometer temperature correction", annotations=READ_ONLY)
+@server.tool(title="Convert SG, Brix and Plato, with hydrometer temperature correction", annotations=_ro("Convert SG, Brix and Plato, with hydrometer temperature correction"))
 def convert_gravity_reading(
     value: float = Field(ge=-10, le=1200, allow_inf_nan=False, description="The reading: 1.050 SG, 1050, or degrees"),
     unit: GravityUnit = "sg",
@@ -216,7 +221,7 @@ class SugarForGravity(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Honey or sugar for a target original gravity (mead, cider, wine)", annotations=READ_ONLY)
+@server.tool(title="Honey or sugar for a target original gravity (mead, cider, wine)", annotations=_ro("Honey or sugar for a target original gravity (mead, cider, wine)"))
 def calculate_honey_for_target_gravity(
     batch_volume: float = Field(gt=0, le=MAX_VOLUME, allow_inf_nan=False,
                                 description="Final volume in the fermenter, with the honey or sugar in it"),
@@ -297,7 +302,7 @@ class PrimingResult(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Priming sugar for bottle carbonation (cider, mead, beer)", annotations=READ_ONLY)
+@server.tool(title="Priming sugar for bottle carbonation (cider, mead, beer)", annotations=_ro("Priming sugar for bottle carbonation (cider, mead, beer)"))
 def calculate_priming_sugar(
     volume: float = Field(gt=0, le=MAX_VOLUME, allow_inf_nan=False, description="Volume going into bottles"),
     volume_unit: VolumeUnit = "L",
@@ -356,7 +361,7 @@ class SweeteningResult(BaseModel):
     more: AppLinks
 
 
-@server.tool(title="Backsweetening: honey or sugar to sweeten a finished cider or mead", annotations=READ_ONLY)
+@server.tool(title="Backsweetening: honey or sugar to sweeten a finished cider or mead", annotations=_ro("Backsweetening: honey or sugar to sweeten a finished cider or mead"))
 def calculate_backsweetening_sugar(
     current_gravity: float = Field(ge=-10, le=1200, allow_inf_nan=False,
                                    description="Gravity of the finished drink now, e.g. 0.998"),
