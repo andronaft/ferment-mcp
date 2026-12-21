@@ -15,8 +15,8 @@ APP = {
     "name": "Ferment: Fermentation Tracker",
     "slug": "ferment",
     "calculator": "/calculators/brewing/mead-abv-calculator.html",
-    "google_play": False,
-    "app_store": None,  # no App Store or Google Play listing in apps.json yet
+    "google_play": True,
+    "app_store": "https://apps.apple.com/app/id6845753742",
     "repo": "https://github.com/andronaft/ferment-mcp",
 }
 # What the app does beyond this server, as plain facts (no offer, no price): from my_space/src/apps.json.

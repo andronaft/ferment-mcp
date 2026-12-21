@@ -9,7 +9,9 @@ It is the calculator of the **[Ferment](https://zhukovskyi.space/apps/ferment/)*
 Dev, ported from Dart to Python and checked against the app's own test values. The ABV calculator also runs in the
 browser: [mead ABV calculator](https://zhukovskyi.space/calculators/brewing/mead-abv-calculator.html).
 
-- App: [zhukovskyi.space/apps/ferment](https://zhukovskyi.space/apps/ferment/)
+- App: [Google Play](https://play.google.com/store/apps/details?id=com.andrii.ferment) ·
+  [App Store](https://apps.apple.com/app/id6845753742) ·
+  [zhukovskyi.space/apps/ferment](https://zhukovskyi.space/apps/ferment/)
 - Server: `https://mcp.zhukovskyi.space/ferment/mcp` (streamable HTTP)
 
 ## Tools
