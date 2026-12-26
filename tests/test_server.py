@@ -80,6 +80,13 @@ class Tools(unittest.TestCase):
         self.assertAlmostEqual(r["final_gravity_sg"], 1.0114, delta=0.0002)
         self.assertAlmostEqual(r["original_gravity_sg"], c.degrees_to_sg(12 / 1.04), places=4)
 
+    def test_abv_refractometer_out_of_range(self):
+        # gravity.dart refractometerInRange: a strong mead, 30 → 10 °Bx, would read 0.977 and be bottled early.
+        ok, msg = call("calculate_abv_from_gravity", {"original_gravity": 30, "final_gravity": 10,
+                                                      "instrument": "refractometer"})
+        self.assertFalse(ok, msg)
+        self.assertIn("hydrometer", msg)
+
     def test_convert_and_temperature(self):
         ok, r = call("convert_gravity_reading", {"value": 1.050, "sample_temperature": 100, "temperature_unit": "F"})
         self.assertTrue(ok, r)
