@@ -125,6 +125,10 @@ def calculate_abv_from_gravity(
             raise ToolError("The current refractometer reading must be above 0 and not above the original °Brix.")
         og = c.refractometer_og(original_gravity, wort_correction_factor)
         fg = c.refractometer_fg(original_gravity, final_gravity, wort_correction_factor)
+        if not c.refractometer_in_range(og, fg):
+            raise ToolError("No estimate for these readings. Sean Terrill fitted this correction on beers that started "
+                            "at 1.036–1.106 and finished at 1.007–1.022 (73–91 % apparent attenuation). Outside that "
+                            "it can be far off, also too low, so it isn't shown. Take a hydrometer reading.")
         warnings.append("Refractometer FG uses Sean Terrill's correction, fitted on beer: for cider and mead treat it "
                         "as an estimate and check with a hydrometer.")
         method = ("OG = SG of (Brix ÷ WCF); FG by Terrill's cubic fit (2011) from both Brix readings; ABV = "

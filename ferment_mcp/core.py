@@ -77,6 +77,14 @@ def refractometer_fg(original_brix: float, current_brix: float, wcf: float = DEF
             - 0.0000072800 * o * o * o + 0.000063293 * f * f * f)
 
 
+def refractometer_in_range(og: float, fg: float) -> bool:
+    """Inside the beers Terrill fitted his cubic on: OG 1.036–1.106, FG 1.007–1.022, apparent attenuation 73–91 %
+    (seanterrill.com, read 2026-12-13). Outside it the cubic runs away, also too low (30 → 10 °Bx reads 0.977), and
+    a gravity that reads too low gets a batch bottled early. Half a hydrometer mark of slack, as in the app."""
+    adf = apparent_attenuation(og, fg)
+    return 1.0355 <= og <= 1.1065 and 1.0065 <= fg <= 1.0225 and 72.5 <= adf <= 91.5
+
+
 def dilution_water(sg: float, target: float, litres: float) -> float:
     """Litres of water that bring litres at sg down to target: gravity points × volume stay the same [35]."""
     if litres <= 0 or target <= 1 or target >= sg:
